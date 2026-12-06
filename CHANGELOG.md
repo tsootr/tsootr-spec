@@ -3,6 +3,7 @@
 Changes to the spec, newest first. Every kit declares the spec version it targets (README.md, Versioning).
 
 ## 0 (draft)
+- RFC 0003 §3: `alibaba` (Alibaba Cloud DirectMail) among the `MAIL_TRANSPORT` names.
 - RFC 0003 §3: `emergency`, the most serious log level (the app cannot work), after `error`.
 - RFC 0003 §5: log destinations over the network (Discord, Slack, SMS, your own): redacted, never blocking or
   throwing, batched and rate-limited, `error` by default, flushed on shutdown.

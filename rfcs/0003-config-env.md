@@ -40,7 +40,7 @@ Every kit MUST understand these variables with these exact names:
 | `REDIS_URL` | — | Only for the optional Redis drivers |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | — | Object storage |
 | `MAIL_FROM` | — | Default sender address |
-| `MAIL_TRANSPORT` | `log` | `smtp` \| `resend` \| `postmark` \| `brevo` \| `log` (kits MAY support more) |
+| `MAIL_TRANSPORT` | `log` | `smtp` \| `resend` \| `postmark` \| `brevo` \| `alibaba` (Alibaba Cloud DirectMail) \| `log` (kits MAY support more) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | —, `587` | For `MAIL_TRANSPORT=smtp` (Mailpit locally: `localhost`, `1025`) |
 
 App-specific variables SHOULD use a module prefix, such as `INVOICES_DUE_DAYS`.
