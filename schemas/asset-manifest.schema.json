@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tsootr.dev/spec/asset-manifest.schema.json",
+  "title": "public/build/manifest.json, written by tsootr build (RFC 0012 §6)",
+  "type": "object",
+  "required": ["entries", "islands"],
+  "properties": {
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "js": { "type": "string" },
+          "css": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "islands": { "type": "object", "additionalProperties": { "type": "string" } },
+    "runtimes": { "type": "object", "additionalProperties": { "type": "string" } }
+  }
+}

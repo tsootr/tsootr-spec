@@ -1,6 +1,7 @@
 # Conformance suite (v0)
 
-A kit is *Tsootr-compatible* for spec 0 when this suite passes against it. The suite drives the kit from outside
+A kit is *Tsootr-compatible* for spec 0 when this suite passes against it. A kit without views (RFC 0012) skips the
+`views.*` tests with `-t '^(?!views)'` and says so. The suite drives the kit from outside
 only: its CLI, its HTTP server, its worker and the database. So the same tests run against every kit.
 
 ```bash
@@ -61,7 +62,14 @@ jobs write to.
 | `GET /_conformance/slow?ms=N` | `{"done": true}` after N ms |
 | `POST /_conformance/dispatch` | body `{name, payload, queue?, unique_key?, rollback?}`; dispatches by name, with the registered job's settings. With `rollback: true`, it dispatches inside a transaction that then rolls back. Answers `202 {"id": <job id or null>}` |
 
+| `GET /_conformance/island` | a page with one island: the component `conformance/counter` (RFC 0012), `hydrate="visible"`, props `{start: 1, label: "clicks", big: 9007199254740993 (a 64-bit integer), at: 2027-05-14T08:00:00Z (a timestamp)}`. It renders `<label> <count>` |
+| `GET /_conformance/static` | the same component without `hydrate` (`label: "clicks"`, `start: 1`): plain HTML, no script |
+| `POST /_conformance/redirect` | redirects to `/_conformance/static`, with no session or CSRF |
+
 These endpoints exist only in the reference app, never in a real one.
+
+**Views** (RFC 0012): a layout that links the `client` entry, and `ui/client.ts` mounting the islands. The suite
+runs `tsootr build` before serving.
 
 ## Coverage
 
@@ -74,6 +82,7 @@ These endpoints exist only in the reference app, never in a real one.
 | 0005 migrations | `migrations.apply`, `migrations.lock`, `migrations.changed`, `migrations.cross_kit` |
 | 0006 queue | `queue.roundtrip`, `queue.retry`, `queue.failed`, `queue.after_commit`, `queue.unique`, `queue.cross_kit` |
 | 0009 CLI | `cli.contract` (doctor and db:status shapes, exit codes) |
+| 0012 views | `views.island_markup`, `views.no_islands`, `views.redirect` |
 
 The `cross_kit` tests need no second kit: the suite plays kit A. It applies migrations and writes job envelopes from
 the RFCs alone, then checks that the kit under test reads them. Once two kits pass, they interoperate through the

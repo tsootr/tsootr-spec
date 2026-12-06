@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tsootr.dev/spec/page-data.schema.json",
+  "title": "The page data of a page with islands: <script type=\"application/json\" id=\"tsootr-data\"> (RFC 0012 \u00a75)",
+  "type": "object",
+  "required": ["locale", "chain", "messages", "routes", "islands"],
+  "properties": {
+    "locale": {
+      "type": "string"
+    },
+    "chain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "app_url": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "islands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "shared": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

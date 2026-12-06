@@ -20,6 +20,7 @@ Philosophy: [The Tsootr Way](../docs/framework/00-the-tsootr-way.md).
 | [0009](rfcs/0009-cli.md) | CLI verbs | Draft |
 | 0010 | Telemetry names | Planned |
 | 0011 | Money & i18n | Planned |
+| [0012](rfcs/0012-views-islands.md) | Views & islands | Draft |
 
 Machine-readable schemas: [`schemas/`](schemas/). Conformance suite: [`conformance/`](conformance/README.md). Changes: [`CHANGELOG.md`](CHANGELOG.md).
 

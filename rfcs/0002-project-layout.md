@@ -20,8 +20,11 @@ Status: Draft · Spec v0
 │       ├── migrations/         # RFC 0005 .sql files
 │       ├── seeders.*           # development / demo data (db:seed)
 │       ├── factories.*         # test data builders
+│       ├── views/              # pages, rendered on the server (RFC 0012)
+│       ├── components/         # .vue components: static, or islands where used with hydrate (RFC 0012)
 │       └── tests/
 ├── providers/                  # app-level providers
+├── ui/                         # app-wide UI: layouts/, components/, errors/, styles/, client.ts (RFC 0012)
 ├── lang/<locale>.json          # translations (RFC 0011)
 ├── public/                     # static files served as-is
 ├── storage/                    # local disk (git-ignored)
@@ -35,6 +38,7 @@ Status: Draft · Spec v0
 3. Migrations are discovered from `modules/*/migrations/` and run in global timestamp order (RFC 0005).
 4. Discovery is **explicit**. `main.*` (or `modules/index.*`) lists the modules. There is no filesystem auto-loading at runtime. Generators keep that list up to date. Development tooling (generators, the schema differ, `db:seed`) MAY scan `modules/*/<role>` because it doesn't run in production.
 5. A kit MAY add roles that fit its idioms, such as `repositories` in TS. Shared roles keep the names above.
+6. `ui` is not a module name: it is reserved for the app-wide UI folder (RFC 0012 §2).
 
 ## Per-language file names
 | Role | TS | Rust | Python | Go |
