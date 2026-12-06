@@ -3,6 +3,9 @@
 Changes to the spec, newest first. Every kit declares the spec version it targets (README.md, Versioning).
 
 ## 0 (draft)
+- RFC 0003 §3: `emergency`, the most serious log level (the app cannot work), after `error`.
+- RFC 0003 §5: log destinations over the network (Discord, Slack, SMS, your own): redacted, never blocking or
+  throwing, batched and rate-limited, `error` by default, flushed on shutdown.
 - RFC 0003 §4: each config namespace lives in its own file, listed by the config entry point; kits MUST NOT
   discover config files.
 - RFC 0012 §8: the static build (`tsootr build --static`): which pages, where they go, and how broken links fail it.

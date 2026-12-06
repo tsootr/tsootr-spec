@@ -33,7 +33,7 @@ Every kit MUST understand these variables with these exact names:
 | `HOST` | `0.0.0.0` | HTTP bind address |
 | `DATABASE_URL` | — | Postgres connection URL |
 | `DATABASE_POOL_MAX` | `10` | Max connections per process |
-| `LOG_LEVEL` | `info` (`debug` in development) | `trace` \| `debug` \| `info` \| `warn` \| `error` |
+| `LOG_LEVEL` | `info` (`debug` in development) | `trace` \| `debug` \| `info` \| `warn` \| `error` \| `emergency` (the app cannot work; OpenTelemetry's FATAL) |
 | `LOG_FORMAT` | `pretty` in development, `json` otherwise | `pretty` \| `json` |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | — | Enables telemetry export (standard OTel variable) |
 | `OTEL_SERVICE_NAME` | app name | Standard OTel variable |
@@ -67,6 +67,21 @@ Code config follows its language so that each kit reads natively and its linters
 - A kit MUST NOT accept both casings for the same code config key. Silent aliasing makes keys hard to search for and hides typos.
 
 > Amended (spec v0): this section first required `snake_case` code config in every kit, TS included. It was changed because camelCase is idiomatic in TS and its linters, and the shared surfaces (environment, `tsootr.toml`, wire formats) already keep a single spelling across kits.
+
+## 5. Log destinations (normative)
+`log.*` lists where log entries go. Besides local ones (stdout, stderr, files), a kit MAY send entries over the
+network, to alert people: a chat, SMS, an HTTP API. A remote destination:
+- receives entries redacted like every other destination (the same keys are hidden);
+- MUST NOT block the code that logs, nor throw into it: sending happens in the background, and a failure is reported
+  on stderr, never through the logger itself, which would send it again;
+- MUST NOT receive what is logged while it sends (a sink that logs its own failure never feeds itself);
+- batches entries, rate-limits its sends, and bounds what waits. Entries left out are counted, and the next message
+  says how many;
+- defaults to level `error`;
+- is flushed on graceful shutdown (RFC 0001 §5), within its rate limit.
+
+The destinations `discord` and `slack` (an incoming-webhook URL, from the environment) have these names in every kit
+that offers them.
 
 ## Conformance
 - `config.fail_fast`: start the reference app with `DATABASE_URL` unset in production. The process exits non-zero, and stderr names `DATABASE_URL`.
