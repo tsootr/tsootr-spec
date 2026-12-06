@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tsootr.dev/spec/job-envelope.schema.json",
+  "title": "Tsootr job envelope (RFC 0006)",
+  "type": "object",
+  "required": ["spec", "id", "name", "queue", "payload", "attempt", "max_attempts", "available_at", "created_at"],
+  "properties": {
+    "spec": { "const": "tsootr.job/1" },
+    "id": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" },
+    "queue": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,62}$" },
+    "payload": {},
+    "attempt": { "type": "integer", "minimum": 0 },
+    "max_attempts": { "type": "integer", "minimum": 1 },
+    "backoff": {
+      "type": "object",
+      "required": ["strategy", "base_ms"],
+      "properties": {
+        "strategy": { "enum": ["exponential", "fixed"] },
+        "base_ms": { "type": "integer", "minimum": 0 },
+        "max_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "timeout_ms": { "type": "integer", "minimum": 1 },
+    "available_at": { "type": "string", "format": "date-time" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "unique_key": { "type": ["string", "null"], "maxLength": 255 },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "traceparent": { "type": "string" },
+        "tenant": { "type": "string" },
+        "locale": { "type": "string" },
+        "origin": { "enum": ["ts", "rust", "python", "go", "cpp"] }
+      }
+    }
+  }
+}
