@@ -48,6 +48,10 @@ App-specific variables SHOULD use a module prefix, such as `INVOICES_DUE_DAYS`.
 ## 4. Config keys
 Config is namespaced by file: `app.*`, `database.*`, `queue.*`, `cache.*`, `mail.*`, `storage.*`, `log.*`. Each namespace is a lowercase single word, the same in every kit.
 
+Each namespace lives in its own file, `config/<namespace>` (RFC 0002). The config entry point (`config/index` or the
+language's equivalent) lists those files explicitly; kits MUST NOT discover config files. Adding a namespace is
+one new file and one line in the entry point.
+
 Key casing depends on where the key lives (normative):
 
 | Where | Casing | Example |

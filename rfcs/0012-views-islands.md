@@ -125,6 +125,29 @@ it never builds.
 
 So the same handler serves a plain form (which works before hydration and without JavaScript) and an island.
 
+## 8. Static build (normative)
+`tsootr build --static` (RFC 0009) builds the assets (§6), then renders the app to files for a static host:
+- **Pages:** rendering starts from every `GET` route with no parameter and no domain, and from the paths the app
+  lists. It leaves out internal routes (paths starting with `/_`), the health probes (RFC 0001), and the routes an
+  app marks as not static (an API, for instance). It then follows every `href` and `src`
+  that stays on the site (the host of the app URL, RFC 0003). The kit renders each page through its HTTP kernel, with
+  `Accept: text/html` and the header `x-tsootr-static: 1`; it starts no server.
+- **Files:**
+  - `public/` is copied as is, and a path that names one of its files is not rendered.
+  - A `200` HTML response goes to `<path>/index.html` (`/` → `index.html`), or to `<path>` when the path ends in
+    `.html`.
+  - Any other `200` response goes to `<path>` (`/sitemap.xml`).
+  - A redirect becomes an HTML page that goes on at once (`<meta http-equiv="refresh">` and `rel="canonical"`). The
+    kit follows its target.
+  - The app's 404 page goes to `404.html`.
+- **Broken links:** any other status is a broken link. The build lists each one with the page that links to it,
+  and fails with exit code 1 (RFC 0009).
+- **Output:** the folder is `dist/` by default (`--out`). It is emptied first, so it must be a folder inside the app
+  other than its sources (`public/`, `modules/`, `ui/`, `config/`, `lang/`).
+
+Islands work on a static site as on a server. Anything that needs a request at run time does not: forms that post,
+sessions, and pages that change per visitor.
+
 ## Per-language notes
 | | TS | Rust | Python | Go |
 |---|---|---|---|---|

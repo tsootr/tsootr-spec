@@ -3,6 +3,9 @@
 Changes to the spec, newest first. Every kit declares the spec version it targets (README.md, Versioning).
 
 ## 0 (draft)
+- RFC 0003 §4: each config namespace lives in its own file, listed by the config entry point; kits MUST NOT
+  discover config files.
+- RFC 0012 §8: the static build (`tsootr build --static`): which pages, where they go, and how broken links fail it.
 - RFC 0012 §5: page data may carry the app's `timezone`, so islands show instants as the server rendered them.
 - RFC 0012 (views & islands): island markup, props, page data, asset manifest, requests from islands. RFC 0002 gets
   the `views/` and `components/` roles and the `ui/` folder; RFC 0009 gets `build` and `make:view|component`.
