@@ -43,7 +43,9 @@ CREATE TABLE IF NOT EXISTS tsootr_migrations (
 If an applied migration's checksum changes, `db:migrate` MUST stop with an error, unless `--allow-changed` is given (which only updates the stored checksum).
 
 ## 5. Concurrency
-`db:migrate` MUST hold the session advisory lock `pg_advisory_lock(hashtextextended('tsootr:migrations', 0))` for the whole run, so deploys that race don't migrate twice. The key is computed by Postgres, so every kit gets the same lock without hard-coding a number.
+`db:migrate` MUST hold the session advisory lock on `hashtextextended('tsootr:migrations', 0)` for the whole run, so deploys that race don't migrate twice. The key is computed by Postgres, so every kit gets the same lock without hard-coding a number.
+
+A run MUST wait for the lock by polling `pg_try_advisory_lock` (with a short sleep between tries), not with a blocking `pg_advisory_lock`. A session blocked in `pg_advisory_lock` holds a snapshot, and `CREATE INDEX CONCURRENTLY` in a `-- tsootr:no-transaction` migration waits for every older snapshot. The run holding the lock and the run waiting for it would then wait for each other forever, and Postgres does not detect it as a deadlock.
 
 ## 6. Batches and rollback
 Each `db:migrate` run that applies at least one file gets `batch = max(batch) + 1`. `db:rollback` runs the `down` sections of the last batch in reverse id order. `db:rollback --step=N` undoes the last N migrations (by id) instead. `db:fresh` (development and test only) drops the `public` schema and migrates from scratch.
@@ -54,5 +56,6 @@ In production (`TSOOTR_ENV=production`), `db:migrate` requires `--force`. The `[
 ## Conformance
 - `migrations.apply`: run the reference migrations, then assert the tables, the checksums and that all rows share one batch.
 - `migrations.lock`: start two `db:migrate` runs at once. Each file is applied exactly once.
-- `migrations.changed`: edit an applied file, then `db:migrate` exits non-zero and names the file.
-- `migrations.cross_kit`: migrations applied by kit A are reported as applied by kit B's `db:status`.
+- `migrations.lock` also covers §5's polling rule: the reference migrations include a `no-transaction` file with `CREATE INDEX CONCURRENTLY`.
+- `migrations.changed`: edit an applied file, then `db:migrate` exits `4` and names the file.
+- `migrations.cross_kit`: migrations applied by kit A are reported as applied by kit B's `db:status --json` (RFC 0009 §6), and B does not run them again. Rows B has no file for are listed with `file: false`.

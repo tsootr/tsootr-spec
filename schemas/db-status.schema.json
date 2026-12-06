@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tsootr.dev/spec/db-status.schema.json",
+  "title": "tsootr db:status --json (RFC 0009 §6)",
+  "type": "object",
+  "required": ["migrations"],
+  "properties": {
+    "migrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "module", "applied", "batch", "applied_at", "changed", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9]{8}_[0-9]{6}_[a-z0-9_]+$" },
+          "module": { "type": "string" },
+          "applied": { "type": "boolean" },
+          "batch": { "type": ["integer", "null"], "minimum": 1 },
+          "applied_at": { "type": ["string", "null"], "format": "date-time" },
+          "changed": { "type": "boolean" },
+          "file": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

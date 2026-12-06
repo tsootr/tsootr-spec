@@ -21,7 +21,7 @@ Philosophy: [The Tsootr Way](../docs/framework/00-the-tsootr-way.md).
 | 0010 | Telemetry names | Planned |
 | 0011 | Money & i18n | Planned |
 
-Machine-readable schemas: [`schemas/`](schemas/).
+Machine-readable schemas: [`schemas/`](schemas/). Conformance suite: [`conformance/`](conformance/README.md). Changes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Conventions
 - The key words MUST, SHOULD and MAY are used as in RFC 2119.

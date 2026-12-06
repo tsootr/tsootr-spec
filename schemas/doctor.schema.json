@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tsootr.dev/spec/doctor.schema.json",
+  "title": "tsootr doctor --json (RFC 0009 §5)",
+  "type": "object",
+  "required": ["ok", "kit", "spec", "env", "app", "checks", "modules", "processes"],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "kit": { "enum": ["ts", "rust", "python", "go", "cpp"] },
+    "spec": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$" },
+    "env": { "type": "string" },
+    "app": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": ["string", "null"] } }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "message"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*$" },
+          "status": { "enum": ["ok", "warn", "fail"] },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "listed", "roles"],
+        "properties": {
+          "name": { "type": "string" },
+          "listed": { "type": "boolean" },
+          "roles": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "command"],
+        "properties": { "name": { "type": "string" }, "command": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -92,6 +92,6 @@ A Context is created for each unit of work and is passed **explicitly** to handl
 | Cancellation | `AbortSignal` | `CancellationToken` | `asyncio` cancellation | `ctx.Done()` |
 
 ## Conformance
-- `lifecycle.boot_order`: the reference app logs the provider boot order. The test checks that it is topological.
+- `lifecycle.boot_order`: the reference app reports its boot order at `/_conformance/boot-order` (each provider with its `dependsOn`). The test checks that it is topological.
 - `lifecycle.shutdown_drain`: start a slow request, send SIGTERM, assert the request completes and the process exits `0`.
 - `lifecycle.missing_binding`: hit `/_conformance/missing-binding` and assert the error names the chain.

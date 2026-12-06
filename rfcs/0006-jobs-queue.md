@@ -94,4 +94,4 @@ The worker continues the trace from `meta.traceparent` (RFC 0010) and records `j
 - `queue.failed`: a job that always fails ends up in `tsootr_failed_jobs` after `max_attempts`.
 - `queue.after_commit`: dispatch inside a transaction that rolls back, and no job is created.
 - `queue.unique`: two dispatches with the same `unique_key` create one row.
-- `queue.cross_kit`: kit A enqueues `conformance.echo` on queue `x`, kit B's worker processes it.
+- `queue.cross_kit`: kit A enqueues `conformance.echo` on queue `x`, kit B's worker processes it. An envelope field B does not know is kept, and a job name B does not have goes to `tsootr_failed_jobs`.
