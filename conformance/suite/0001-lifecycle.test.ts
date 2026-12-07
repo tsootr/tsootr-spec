@@ -44,3 +44,14 @@ test('lifecycle.shutdown_drain: SIGTERM lets the request in flight finish, then 
   expect(await res.json()).toEqual({ done: true })
   expect(await own.stop('SIGTERM'), own.output()).toBe(0)
 })
+
+test('lifecycle.drain_before_shutdown: a request in flight can still use the database after SIGTERM (RFC 0001 §3, §5)', async () => {
+  const own = await serve(env)
+  const slow = fetch(own.url('/_conformance/slow?ms=1500&db=1'))
+  await Bun.sleep(300)
+  own.proc.kill('SIGTERM')
+  const res = await slow
+  expect(res.status, own.output()).toBe(200)
+  expect(await res.json()).toEqual({ done: true })
+  expect(await own.stop('SIGTERM'), own.output()).toBe(0)
+})

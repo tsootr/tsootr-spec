@@ -59,7 +59,7 @@ jobs write to.
 | `GET /_conformance/config` | `{"value": <CONFORMANCE_VALUE as configured>}` |
 | `GET /_conformance/boot-order` | `{"providers": [{"name", "depends_on": [names]}]}`, in boot order |
 | `GET /_conformance/missing-binding` | resolves `conformance.service`, which needs `conformance.missing`, which is bound nowhere. The 500 response or the log names both keys |
-| `GET /_conformance/slow?ms=N` | `{"done": true}` after N ms |
+| `GET /_conformance/slow?ms=N[&db=1]` | `{"done": true}` after N ms; with `db=1`, it runs `select 1` on the database after the wait, before answering |
 | `POST /_conformance/dispatch` | body `{name, payload, queue?, unique_key?, rollback?}`; dispatches by name, with the registered job's settings. With `rollback: true`, it dispatches inside a transaction that then rolls back. Answers `202 {"id": <job id or null>}` |
 
 | `GET /_conformance/island` | a page with one island: the component `conformance/counter` (RFC 0012), `hydrate="visible"`, props `{start: 1, label: "clicks", big: 9007199254740993 (a 64-bit integer), at: 2027-05-14T08:00:00Z (a timestamp)}`. It renders `<label> <count>` |
@@ -75,7 +75,7 @@ runs `tsootr build` before serving.
 
 | RFC | tests |
 |---|---|
-| 0001 lifecycle | `lifecycle.boot_order`, `lifecycle.missing_binding`, `lifecycle.shutdown_drain` |
+| 0001 lifecycle | `lifecycle.boot_order`, `lifecycle.missing_binding`, `lifecycle.shutdown_drain`, `lifecycle.drain_before_shutdown` |
 | 0002 layout | `layout.check` |
 | 0003 config | `config.precedence`, `config.fail_fast` |
 | 0004 manifest | `manifest.validate` |

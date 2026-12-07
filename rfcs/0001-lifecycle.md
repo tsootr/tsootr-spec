@@ -41,11 +41,13 @@ Provider
   dependsOn:  [provider names]     # boot ordering
   register(app)                    # bind services; MUST NOT resolve anything
   boot(app)                        # may resolve, connect, warm up
+  drain(app)                       # optional: stop taking work, let what runs finish (§5 steps 1-3)
   shutdown(app)                    # release resources; MUST be idempotent
 ```
 - Boot order is a topological sort of `dependsOn`. A cycle MUST fail at `registered`, naming the cycle.
 - If `boot` fails, the providers already booted MUST be shut down in reverse order before the error propagates.
 - Shutdown runs in the reverse of boot order.
+- A provider that takes work (a listener, a worker, a scheduler) drains it in `drain`, never in `shutdown`. Every booted provider's `drain` MUST finish before any provider's `shutdown` starts: a request or a job may use any provider, not only those its own provider depends on.
 
 ## 4. Kernel (normative)
 A kernel is how an App runs. There are four standard kernels:
@@ -61,7 +63,7 @@ A kernel declares the providers it needs. Only those providers (and the provider
 
 ## 5. Shutdown (normative)
 On SIGTERM or SIGINT (or the platform equivalent):
-1. Stop accepting new work (close the listener, stop claiming jobs).
+1. Stop accepting new work (close the listener, stop claiming jobs). Steps 1 to 3 are the providers' `drain` (§3), run for all of them together.
 2. Let in-flight units of work finish, up to `TSOOTR_SHUTDOWN_GRACE` seconds (default **25**, under the platform's 30 s kill).
 3. Cancel whatever is still running through the Context's cancellation signal.
 4. Shut down providers in reverse boot order.
